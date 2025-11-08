@@ -111,7 +111,6 @@ export const ProposalItem: FC<ProposalItemPros> = ({ proposal_id, voteNft, onVot
                     )}
 
                     {/* Vote counts with better visual presentation */}
-<<<<<<< HEAD
                     <div className="flex justify-between items-center mb-4">
                         <div className="flex space-x-6">
                             <div className={`flex items-center px-3 py-1 rounded-full ${(isExpired || isDelisted) ? "bg-green-100/50 dark:bg-green-900/20 text-green-700 dark:text-green-400" : "bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400"}`}>
@@ -120,30 +119,14 @@ export const ProposalItem: FC<ProposalItemPros> = ({ proposal_id, voteNft, onVot
                             </div>
                             <div className={`flex items-center px-3 py-1 rounded-full ${(isExpired || isDelisted) ? "bg-red-100/50 dark:bg-red-900/20 text-red-700 dark:text-red-400" : "bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400"}`}>
                                 <span className="mr-1.5">👎</span>
-=======
-                    <div className="flex justify-between items-center mb-3">
-                        <div className="flex space-x-3">
-                            <div className={`flex items-center px-2 py-1 rounded-full text-xs ${(isExpired|| isDelisted) ? "bg-green-100/50 dark:bg-green-900/20 text-green-700 dark:text-green-400" : "bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400"}`}>
-                                <span className="mr-1">👍</span>
-                                <span className="font-semibold">{proposal?.voted_yes_count}</span>
-                            </div>
-                            <div className={`flex items-center px-2 py-1 rounded-full text-xs ${(isExpired|| isDelisted) ? "bg-red-100/50 dark:bg-red-900/20 text-red-700 dark:text-red-400" : "bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400"}`}>
-                                <span className="mr-1">👎</span>
->>>>>>> b0bb826aca0b644f09769a2de8037cda566cd1f5
                                 <span className="font-semibold">{proposal?.voted_no_count}</span>
                             </div>
                         </div>
 
                         {/* Expiration with better styling */}
-<<<<<<< HEAD
                         <div className={`text-xs font-bold px-3 py-1.5 rounded-full ${(isExpired || isDelisted)
                             ? "bg-gradient-to-r from-red-100 to-red-200 text-red-800 dark:from-red-900/40 dark:to-red-800/40 dark:text-red-300"
                             : "bg-gradient-to-r from-blue-100 to-indigo-100 text-blue-800 dark:from-blue-900/40 dark:to-indigo-900/40 dark:text-blue-300"
-=======
-                        <div className={`text-xs font-semibold px-2 py-1 rounded-full ${(isExpired || isDelisted)
-                                ? "bg-gradient-to-r from-red-100 to-red-200 text-red-800 dark:from-red-900/40 dark:to-red-800/40 dark:text-red-300"
-                                : "bg-gradient-to-r from-blue-100 to-indigo-100 text-blue-800 dark:from-blue-900/40 dark:to-indigo-900/40 dark:text-blue-300"
->>>>>>> b0bb826aca0b644f09769a2de8037cda566cd1f5
                             }`}>
                             {isExpired ? "Expired" : isDelisted ? "Delisted" : formatUnixTime(proposal?.expiration)}
                         </div>
@@ -272,14 +255,14 @@ function parseProposal(data: SuiObjectData): Proposal | null {
     if (data.content?.dataType !== "moveObject") return null;
 
     const { voted_yes_count, voted_no_count, expiration, ...rest } = data.content.fields as any;
-    
+
     // Use Display data if available, otherwise fall back to content fields
     const display = data.display?.data;
     const title = display?.name || rest.title || "";
     // Description is Option<String> in Move, can be null
     const description = display?.description || rest.description || null;
     const imageUrl = display?.image_url || "";
-    
+
     // Extract blobs_id from image_url if it's a full URL, otherwise use blobs_id field
     let blobs_id = rest.blobs_id || "";
     if (imageUrl && !blobs_id) {
@@ -289,7 +272,7 @@ function parseProposal(data: SuiObjectData): Proposal | null {
             blobs_id = match[1];
         }
     }
-    
+
     return {
         ...rest,
         title,

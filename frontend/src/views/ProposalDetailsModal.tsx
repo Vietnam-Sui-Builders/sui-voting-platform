@@ -227,7 +227,7 @@ export const ProposalDetailsModal: FC<ProposalDetailsModalProps> = ({
                     {/* Comments Section */}
                     <div>
                         <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-4">
-                            Comments ({comments.length})
+                            Comments ({comments?.length ?? 0})
                         </h3>
 
                         {/* Comment Input */}
@@ -271,7 +271,7 @@ export const ProposalDetailsModal: FC<ProposalDetailsModalProps> = ({
                             <div className="flex justify-center items-center py-8">
                                 <div className="inline-block animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-blue-500"></div>
                             </div>
-                        ) : comments.length === 0 ? (
+                        ) : (!comments || comments.length === 0) ? (
                             <div className="text-center py-8 text-gray-500 dark:text-gray-400">
                                 No comments yet. Be the first to comment!
                             </div>
